@@ -17,6 +17,9 @@ public class BookService {
         return bookRepository.findAll();
     }
 
+    public BookModel criarLivro(BookModel bookModel){
+        return bookRepository.save(bookModel);
+    }
 
 
 
