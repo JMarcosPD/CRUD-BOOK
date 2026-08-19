@@ -25,5 +25,14 @@ public class BookService {
         bookRepository.deleteById(id);
     }
 
+    public BookModel atualizar(Long id, BookModel bookNew){
+        BookModel bookModel = bookRepository.findById(id).get();
+
+        bookModel.setNome(bookNew.getNome());
+        bookModel.setAutor(bookNew.getAutor());
+        bookModel.setGenero(bookNew.getGenero());
+
+        return bookRepository.save(bookModel);
+    }
 
 }

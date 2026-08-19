@@ -7,6 +7,7 @@ import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.awt.print.Book;
 import java.util.List;
 
 @RestController
@@ -31,4 +32,10 @@ public class BookController {
     public void deletarId(@PathVariable Long id){
         bookService.deletarLivro(id);
     }
+
+    @PutMapping("/{id}")
+    public BookModel atualizar(@PathVariable Long id, @RequestBody BookModel bookModel){
+        return bookService.atualizar(id, bookModel);
+    }
+
 }
